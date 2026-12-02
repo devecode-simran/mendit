@@ -7,7 +7,7 @@ import { DeliveryProgress } from '../components/DeliveryProgress'
 import { PriceBreakdown } from '../components/PriceBreakdown'
 import { useUser } from '../context/UserContext'
 import { useMedicines } from '../hooks/useMedicines'
-import { track, trackOnce } from '../store/analytics'
+import { trackOnce } from '../store/analytics'
 import { useCart } from '../store/cartStore'
 import { usePharmacyUi } from '../store/pharmacyUi'
 
