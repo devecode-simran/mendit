@@ -1,0 +1,17 @@
+{
+  "name": "MediDash",
+  "short_name": "MediDash",
+  "description": "Healthcare essentials, delivered in minutes. Demo app — not a real pharmacy.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffe14a",
+  "theme_color": "#318616",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
