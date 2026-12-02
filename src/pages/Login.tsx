@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Button } from '../components/Button'
 import { useToast } from '../context/ToastContext'
+import { useApiHealth } from '../hooks/useApiHealth'
 import { login, registerAccount } from '../services/api'
 import { useAuth } from '../store/auth'
 
@@ -16,6 +17,7 @@ export function LoginPage() {
   const [email, setEmail] = useState('aditi.sharma@email.com')
   const [password, setPassword] = useState('demo1234')
   const [busy, setBusy] = useState(false)
+  const apiOnline = useApiHealth()
 
   async function submit() {
     setBusy(true)
@@ -38,7 +40,11 @@ export function LoginPage() {
     <div className="pb-8 pt-4">
       <p className="text-[11px] font-black uppercase tracking-widest text-teal">Account</p>
       <h1 className="text-2xl font-black text-navy">{mode === 'login' ? 'Sign in' : 'Create account'}</h1>
-      <p className="mt-1 text-sm text-muted">Orders and Rx persist against your user in Postgres/SQLite.</p>
+      <p className="mt-1 text-sm text-muted">
+        {apiOnline
+          ? 'Orders and Rx persist against your user in Postgres/SQLite.'
+          : 'API is offline (Vercel hosts the UI only). Demo logins still open a local session.'}
+      </p>
       <form
         className="mt-4 space-y-3 rounded-[24px] bg-white p-4 shadow-sm"
         onSubmit={(event) => {

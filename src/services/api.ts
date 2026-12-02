@@ -1,4 +1,5 @@
 import { filterMedicines } from '../lib/catalog'
+import { apiUnavailableMessage, localDemoLogin, localDemoRegister } from '../lib/demoAuth'
 import { http, shouldUseMock } from '../lib/http'
 import { quoteCart } from '../lib/pricing'
 import {
@@ -185,7 +186,14 @@ export async function getHealth(): Promise<{ status: string; database?: string }
 }
 
 export async function login(email: string, password: string): Promise<{ access_token: string; user: AuthUser }> {
-  return http('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) })
+  try {
+    return await http('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) })
+  } catch (error) {
+    if (!shouldUseMock(error)) throw error
+    const demo = localDemoLogin(email, password)
+    if (demo) return demo
+    throw new Error(apiUnavailableMessage())
+  }
 }
 
 export async function registerAccount(payload: {
@@ -194,7 +202,12 @@ export async function registerAccount(payload: {
   password: string
   phone?: string
 }): Promise<{ access_token: string; user: AuthUser }> {
-  return http('/api/auth/register', { method: 'POST', body: JSON.stringify(payload) })
+  try {
+    return await http('/api/auth/register', { method: 'POST', body: JSON.stringify(payload) })
+  } catch (error) {
+    if (!shouldUseMock(error)) throw error
+    return localDemoRegister(payload)
+  }
 }
 
 export async function getMe(): Promise<AuthUser> {

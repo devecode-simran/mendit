@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from 'react'
+import { isDemoSession } from '../lib/demoAuth'
 import { ApiError } from '../lib/http'
 import { getMe } from '../services/api'
 import { useAuth } from '../store/auth'
@@ -9,7 +10,7 @@ export function SessionBootstrap({ children }: { children: ReactNode }) {
   const logout = useAuth((s) => s.logout)
 
   useEffect(() => {
-    if (!token) return
+    if (!token || isDemoSession(token)) return
     let cancelled = false
     getMe()
       .then((user) => {
