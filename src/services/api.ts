@@ -9,7 +9,7 @@ import {
   MOCK_PRESCRIPTIONS,
   mockTracking,
 } from '../data/mock'
-import type { AdminStats, Category, Medicine, MedicineFilters, Order, Prescription, Tracking } from '../types'
+import type { AdminStats, AuthUser, Category, Medicine, MedicineFilters, Order, Prescription, ProductMetrics, Tracking } from '../types'
 
 export async function getMedicines(filters: MedicineFilters = {}): Promise<Medicine[]> {
   try {
@@ -178,6 +178,36 @@ export async function getPrescriptions(): Promise<Prescription[]> {
     if (!shouldUseMock(error)) throw error
     return MOCK_PRESCRIPTIONS
   }
+}
+
+export async function getHealth(): Promise<{ status: string; database?: string }> {
+  return http('/api/health')
+}
+
+export async function login(email: string, password: string): Promise<{ access_token: string; user: AuthUser }> {
+  return http('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) })
+}
+
+export async function registerAccount(payload: {
+  name: string
+  email: string
+  password: string
+  phone?: string
+}): Promise<{ access_token: string; user: AuthUser }> {
+  return http('/api/auth/register', { method: 'POST', body: JSON.stringify(payload) })
+}
+
+export async function getMe(): Promise<AuthUser> {
+  return http('/api/auth/me')
+}
+
+export async function postAnalyticsEvents(events: { name: string; props?: Record<string, string | number | boolean>; created_at?: string }[]) {
+  if (!events.length) return
+  await http('/api/analytics/events', { method: 'POST', body: JSON.stringify({ events }) })
+}
+
+export async function getProductMetrics(): Promise<ProductMetrics> {
+  return http('/api/analytics/metrics')
 }
 
 export async function getAdminStats(): Promise<AdminStats> {

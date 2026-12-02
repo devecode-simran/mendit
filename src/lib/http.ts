@@ -1,4 +1,5 @@
 import { REQUEST_TIMEOUT_MS } from './constants'
+import { authHeader } from '../store/auth'
 import { NETWORK_DELAYS, useNetworkStore } from '../store/network'
 
 export class ApiError extends Error {
@@ -55,6 +56,7 @@ export async function http<T>(path: string, init?: RequestInit): Promise<T> {
       signal: init?.signal ?? controller.signal,
       headers: {
         'Content-Type': 'application/json',
+        ...authHeader(),
         ...(init?.headers ?? {}),
       },
     })

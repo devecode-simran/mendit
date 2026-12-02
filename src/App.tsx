@@ -13,6 +13,7 @@ const OrderSuccess = lazy(() => import('./pages/OrderSuccess').then((m) => ({ de
 const TrackingPage = lazy(() => import('./pages/Tracking').then((m) => ({ default: m.TrackingPage })))
 const OrdersPage = lazy(() => import('./pages/Orders').then((m) => ({ default: m.OrdersPage })))
 const Profile = lazy(() => import('./pages/Profile').then((m) => ({ default: m.Profile })))
+const LoginPage = lazy(() => import('./pages/Login').then((m) => ({ default: m.LoginPage })))
 const Admin = lazy(() => import('./pages/Admin').then((m) => ({ default: m.Admin })))
 const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })))
 
@@ -32,6 +33,7 @@ export default function App() {
             <Route path="/track/:id" element={<TrackingPage />} />
             <Route path="/orders" element={<OrdersPage />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="/login" element={<LoginPage />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="*" element={<NotFound />} />
           </Route>

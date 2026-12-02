@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { ErrorBoundary } from '../components/ErrorBoundary'
+import { SessionBootstrap } from '../components/SessionBootstrap'
 import { CartProvider } from '../context/CartContext'
 import { OrderProvider } from '../context/OrderContext'
 import { ToastProvider } from '../context/ToastContext'
@@ -11,7 +12,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
       <ToastProvider>
         <UserProvider>
           <CartProvider>
-            <OrderProvider>{children}</OrderProvider>
+            <OrderProvider>
+              <SessionBootstrap>{children}</SessionBootstrap>
+            </OrderProvider>
           </CartProvider>
         </UserProvider>
       </ToastProvider>

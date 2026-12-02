@@ -48,6 +48,7 @@ export type OrderItem = {
 
 export type Order = {
   id: string
+  user_id?: string | null
   items: OrderItem[]
   subtotal: number
   delivery_fee: number
@@ -94,6 +95,36 @@ export type AdminStats = {
   revenue: number
   active_deliveries: number
   pending_prescriptions: number
+  customers?: number
+  weekly_volume?: number[]
+  delivered_share?: number
+}
+
+export type AuthUser = {
+  id: string
+  name: string
+  email: string
+  phone: string
+  role: 'customer' | 'admin' | string
+}
+
+export type ProductMetrics = {
+  adds: number
+  checkouts: number
+  purchases: number
+  cart_conversion: number
+  checkout_conversion: number
+  rx_opens: number
+  rx_completed: number
+  rx_abandon: number
+  rx_dropoff: number
+  aov: number
+  gmv: number
+  fd_nudges: number
+  fd_unlocks: number
+  fd_uplift: number
+  fd_share: number
+  event_count: number
 }
 
 export type MedicineFilters = {

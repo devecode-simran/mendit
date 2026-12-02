@@ -2,6 +2,11 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { computePmMetrics, type AnalyticsEvent } from '../lib/analytics'
 import { ANALYTICS_STORAGE_KEY } from '../lib/constants'
+import { postAnalyticsEvents } from '../services/api'
+
+function flush(name: string, at: number, props?: AnalyticsEvent['props']) {
+  void postAnalyticsEvents([{ name, props, created_at: new Date(at).toISOString() }]).catch(() => undefined)
+}
 
 type AnalyticsState = {
   events: AnalyticsEvent[]
@@ -20,14 +25,19 @@ export const useAnalytics = create<AnalyticsState>()(
       events: [],
       seen: {},
       drawerOpen: false,
-      track: (name, props) =>
-        set({ events: [...get().events, { name, at: Date.now(), props }] }),
+      track: (name, props) => {
+        const at = Date.now()
+        set({ events: [...get().events, { name, at, props }] })
+        flush(name, at, props)
+      },
       trackOnce: (name, props) => {
         if (get().seen[name]) return
+        const at = Date.now()
         set({
           seen: { ...get().seen, [name]: true },
-          events: [...get().events, { name, at: Date.now(), props }],
+          events: [...get().events, { name, at, props }],
         })
+        flush(name, at, props)
       },
       reset: () => set({ events: [], seen: {} }),
       toggleDrawer: () => set({ drawerOpen: !get().drawerOpen }),

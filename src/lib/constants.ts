@@ -10,6 +10,7 @@ export const MAX_LINE_QUANTITY = 5
 export const SEARCH_DEBOUNCE_MS = 280
 export const MAX_RECENT_SEARCHES = 8
 export const ANALYTICS_STORAGE_KEY = 'medidash-pm-metrics'
+export const AUTH_STORAGE_KEY = 'medidash-auth'
 export const LIVE_ORDERS_KEY = 'medidash-live-orders'
 /** One displayed second of the 18-min SLA per this many real ms (demo acceleration). */
 export const TRACKING_TICK_MS = 70

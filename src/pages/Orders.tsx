@@ -4,22 +4,42 @@ import { LiveCountdown } from '../components/LiveCountdown'
 import { OrderStatus } from '../components/OrderStatus'
 import { ReorderButton } from '../components/ReorderButton'
 import { useOrders } from '../context/OrderContext'
+import { useApiHealth } from '../hooks/useApiHealth'
 import { useNow } from '../hooks/useLiveTracking'
 import { TRACKING_TICK_MS } from '../lib/constants'
 import { liveSnapshot } from '../lib/trackingEngine'
 import { getOrders } from '../services/api'
+import { useAuth } from '../store/auth'
 import { useLiveOrders } from '../store/liveOrders'
 
 export function OrdersPage() {
-  const { history, setHistory } = useOrders()
+  const { history, replaceHistory } = useOrders()
+  const token = useAuth((s) => s.token)
+  const apiOnline = useApiHealth()
   const clocks = useLiveOrders((s) => s.clocks)
   const now = useNow(Object.keys(clocks).length > 0)
 
   useEffect(() => {
+    if (apiOnline && !token) {
+      replaceHistory([])
+      return
+    }
     getOrders()
-      .then(setHistory)
-      .catch(() => undefined)
-  }, [setHistory])
+      .then(replaceHistory)
+      .catch(() => replaceHistory([]))
+  }, [apiOnline, token, replaceHistory])
+
+  if (apiOnline && !token) {
+    return (
+      <div className="py-16 text-center">
+        <h1 className="text-2xl font-black">Sign in to see orders</h1>
+        <p className="mt-2 text-sm text-muted">Account orders are stored in the database, scoped to your user.</p>
+        <Link to="/login?next=/orders" className="mt-4 inline-block text-sm font-bold text-teal">
+          Sign in →
+        </Link>
+      </div>
+    )
+  }
 
   if (!history.length) {
     return (

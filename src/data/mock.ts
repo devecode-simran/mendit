@@ -92,6 +92,9 @@ export const MOCK_ADMIN_STATS: AdminStats = {
   revenue: 1567,
   active_deliveries: 0,
   pending_prescriptions: 1,
+  customers: 2,
+  weekly_volume: [0, 1, 0, 0, 1, 1, 0],
+  delivered_share: 1,
 }
 
 export function mockTracking(orderId: string, status = 'Out for delivery'): Tracking {

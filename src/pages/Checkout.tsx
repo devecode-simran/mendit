@@ -7,8 +7,10 @@ import { useCart } from '../context/CartContext'
 import { useOrders } from '../context/OrderContext'
 import { useToast } from '../context/ToastContext'
 import { useUser } from '../context/UserContext'
+import { useApiHealth } from '../hooks/useApiHealth'
 import { createOrder } from '../services/api'
 import { track, trackOnce } from '../store/analytics'
+import { useAuth } from '../store/auth'
 import { useLiveOrders } from '../store/liveOrders'
 import { usePharmacyUi } from '../store/pharmacyUi'
 
@@ -29,6 +31,8 @@ export function Checkout() {
   const [busy, setBusy] = useState(false)
   const [change, setChange] = useState(false)
   const navigate = useNavigate()
+  const token = useAuth((s) => s.token)
+  const apiOnline = useApiHealth()
 
   useEffect(() => {
     trackOnce('begin_checkout')
@@ -46,6 +50,10 @@ export function Checkout() {
   }
 
   async function placeOrder() {
+    if (apiOnline && !token) {
+      navigate('/login?next=/checkout')
+      return
+    }
     if (needsPrescription && !rxUnlocked) {
       push('Upload a prescription or request a doctor callback', 'error')
       openRx()
@@ -170,8 +178,11 @@ export function Checkout() {
             )}
           </div>
         )}
+        {apiOnline && !token && (
+          <p className="mt-3 text-xs font-bold text-teal">Sign in so this order is saved to your account in the database.</p>
+        )}
         <Button className="mt-6 w-full" size="lg" disabled={busy || (needsPrescription && !rxUnlocked)} onClick={() => void placeOrder()}>
-          {busy ? 'Placing order…' : 'Place Order'}
+          {busy ? 'Placing order…' : apiOnline && !token ? 'Sign in to place order' : 'Place Order'}
         </Button>
       </aside>
     </div>
