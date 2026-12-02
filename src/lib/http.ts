@@ -18,10 +18,17 @@ export class OfflineError extends Error {
   }
 }
 
+export function hasRemoteApi(): boolean {
+  return Boolean(import.meta.env.VITE_API_URL)
+}
+
 export function shouldUseMock(error: unknown): boolean {
   if (error instanceof OfflineError) return false
   if (error instanceof ApiError) {
-    return error.status >= 500 || error.status === 408
+    if (error.status >= 500 || error.status === 408) return true
+    // On Vercel with no API host, /api/* is a 404. Keep the demo usable.
+    if (!hasRemoteApi() && (error.status === 404 || error.status === 405)) return true
+    return false
   }
   return true
 }
